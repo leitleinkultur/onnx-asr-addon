@@ -17,6 +17,7 @@ map:
 options:
   model_en: auto
   model_multilingual: none
+    quantization: none
   debug_logging: false
 schema:
   model_en: |
@@ -25,6 +26,7 @@ schema:
   model_multilingual: |
     list(none|auto|nemo-parakeet-tdt-0.6b-v3|whisper-base|onnx-community/whisper-base|onnx-community/whisper-tiny|onnx-community/whisper-small|onnx-community/whisper-large-v3-turbo|custom)
   custom_model_multilingual: str?
+    quantization: list(none|int8)?
   debug_logging: bool
 ports:
   "10300/tcp": null
