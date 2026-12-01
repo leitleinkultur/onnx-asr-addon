@@ -63,6 +63,10 @@ fi
 if bashio::config.true 'debug_logging'; then
     flags+=('--debug')
 fi
+   QUANT="$(bashio::config 'quantization')"
+   if [ -n "${QUANT}" ] && [ "${QUANT}" != "none" ]; then
+       flags+=("--quantization" "${QUANT}")
+   fi
 
 cd /usr/src || exit
 
